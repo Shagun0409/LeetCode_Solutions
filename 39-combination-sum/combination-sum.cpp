@@ -1,28 +1,29 @@
 class Solution {
 public:
 
-void find(int idx,int target,vector<int>& arr,vector<int>& temp,vector<vector<int>>& res){
-    if(target==0){
-        res.push_back(temp);
-        return;
-    }
-    if(target<0 || idx==arr.size()){
-        return;
-    }
+    void help(int i,vector<int>& candi, int target,vector<int>& ds,vector<vector<int>>& ans){
+        if(i==candi.size()){
+            if(target==0){
+                ans.push_back(ds);
+                
+            }
+            return ;
+        }
 
-    if(arr.size()>idx){
-        temp.push_back(arr[idx]);
-        find(idx,target-arr[idx],arr,temp,res);
-        temp.pop_back();
-
-
+        if(candi[i]<=target){
+ds.push_back(candi[i]);
+            help(i,candi,target - candi[i],ds,ans);
+            ds.pop_back();
+        }
+        help(i+1,candi,target,ds,ans);
     }
-    find(idx+1,target,arr,temp,res);
-}
-    vector<vector<int>> combinationSum(vector<int>& arr, int target) {
-        vector<int> temp;
-        vector<vector<int>> res;
-        find(0,target,arr,temp,res);
-        return res;
+    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
+        vector<int> ds;
+        vector<vector<int>> ans;
+    help(0,candidates,target,ds,ans);
+
+    return ans;
+
+        
     }
 };
