@@ -1,25 +1,31 @@
 class Solution {
 public:
-    void find(int idx, int target, vector<int>& temp, vector < vector<int>> & res,vector<int>& candidates)
-     {
-        if (target == 0) {
-            res.push_back(temp);
+
+    void solve(int idx,vector<vector<int>>& res,vector<int>& nums,vector<int>& subset,int target) {    
+        if(target==0){
+            res.push_back(subset);
             return;
         }
-        for (int i = idx; i < candidates.size(); ++i) {
-            if (candidates[i] > target)
-                break;
-            if(i>idx && candidates[i]==candidates[i-1]) continue;
-            temp.push_back(candidates[i]);
-            find(i + 1, target - candidates[i], temp, res, candidates);
-            temp.pop_back();
-        }
+
+       for(int i=idx;i<nums.size();i++){
+        if(i>idx && nums[i]==nums[i-1]) continue;
+
+        if(nums[i]>target) break;
+ subset.push_back(nums[i]);
+        solve(i+1,res,nums,subset,target-nums[i]);
+
+subset.pop_back();
+       }
+
     }
-    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
-        vector<int> temp;
-        vector < vector<int>> res;
-        sort(candidates.begin(), candidates.end());
-        find(0, target, temp, res, candidates);
+
+
+    vector<vector<int>> combinationSum2(vector<int>& nums, int target) {
+        vector<int> subset;
+        vector<vector<int>> res;
+        sort(nums.begin(), nums.end());
+        solve(0,res,nums,subset,target);
         return res;
     }
+
 };
