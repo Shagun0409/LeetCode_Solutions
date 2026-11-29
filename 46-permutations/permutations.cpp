@@ -1,34 +1,38 @@
 class Solution {
 public:
 
-void help(vector<int>&nums,vector<vector<int>> & ans,vector<int> ds,int freq[]){
-    if(ds.size()==nums.size()){
-        ans.push_back(ds);
-        return ;
-    }
+void solve(vector<vector<int>>& ans,vector<int>& ds,int freq[],vector<int>& nums){
 
-    for(int i=0;i<nums.size();i++){
-        if(!freq[i]){
-            ds.push_back(nums[i]);
-            freq[i]=1;
-            help(nums,ans,ds,freq);
-            freq[i]=0;
-            ds.pop_back();
-        }
+if(nums.size()==ds.size()){
+    ans.push_back(ds);
+    return;
+}
+
+for(int i=0;i<nums.size();i++){
+
+    if(!freq[i]){
+        ds.push_back(nums[i]);
+        freq[i]=1;
+        solve(ans,ds,freq,nums);
+        freq[i]=0;
+        ds.pop_back();
     }
 }
+
+
+
+
+}
     vector<vector<int>> permute(vector<int>& nums) {
-        vector<vector<int>> ans;
         vector<int> ds;
+        vector<vector<int>> ans;
 
         int freq[nums.size()];
         for(int i=0;i<nums.size();i++){
             freq[i]=0;
         }
 
-        help(nums,ans,ds,freq);
+        solve(ans,ds,freq,nums);
         return ans;
-
-        
     }
 };
