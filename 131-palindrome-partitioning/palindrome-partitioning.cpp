@@ -1,44 +1,35 @@
 class Solution {
 public:
-    bool isPalindrome(const string& s, int low, int high){
-        while(low <= high){
-            if(s[low++] != s[high--]){
-                return false;
+    vector<vector<string>> partition(string s) {
+        vector<vector<string>>res;
+        vector<string> path;
+        func(0,s,path,res);
+        return res;
+    }
+
+    void func(int idx,string s,vector<string>&path,vector<vector<string>>&res){
+        if(idx==s.size()){
+            res.push_back(path);
+            return;
+        }
+        for(int i=idx;i<s.size();i++){
+            if(ispal(s,idx,i)){
+                path.push_back(s.substr(idx,i-idx+1));
+                func(i+1,s,path,res);
+                path.pop_back();
             }
         }
 
-        return true; 
-    }
-
-
-    void dfs(int idx,const string& s, vector<vector<string>>& ans,vector<string>& temp){
-        if(idx >= s.size()){
-           ans.push_back(temp);
-           return; 
-        }  
-
-
-        for(int i = idx; i < s.size(); i++){
-           if(isPalindrome(s,idx,i)){
-              temp.push_back(s.substr(idx, i - idx+ 1));
-              dfs(i+1,s,ans,temp);
-              temp.pop_back();
-           }
-        }
-    }
-
-
-    vector<vector<string>> partition(string s) {
-    
-         vector<vector<string>> ans; 
-
-         vector<string> temp;
-
-          dfs(0,s,ans,temp);
-
-
-          return ans;
 
         
+    }
+
+    bool ispal(string s,int start,int end){
+        while(start<=end){
+            if(s[start++]!=s[end--]){
+                return false;
+            }
+        }
+        return true;
     }
 };
